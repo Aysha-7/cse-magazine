@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ event['event_name'] }} - CSE Magazine</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    background-image: url('{{ url_for('static', filename='bg.jpg') }}');
+    background-size: cover;
+    background-position: center;
+    color: black;
+}
+
+.detail-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.detail-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: black;
+}
+
+/* Event Detail heading */
+.detail-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #8e44ad;
+    text-shadow: 0 0 10px #b783ff;
+}
+
+.detail-container p strong {
+    color: #8e44ad;
+    text-shadow: 0 0 5px #b783ff;
+}
+
+.detail-container p {
+    margin: 10px 0;
+}
+
+.btn-back, .btn-edit {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 10px 5px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-back {
+    background-color: #8e44ad;
+}
+
+.btn-edit {
+    background-color: #3498db;
+}
+
+.btn-back:hover, .btn-edit:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+/* Photos carousel with delete-on-hover */
+.photos-carousel {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin: 20px 0;
+}
+
+.photo-container {
+    position: relative;
+    flex-shrink: 0; /* prevents shrinking in horizontal scroll */
+}
+
+.photo-container img {
+    border-radius: 15px;
+    height: 250px;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: transform 0.3s ease;
+}
+
+.photo-container:hover img {
+    transform: scale(1.03);
+}
+
+/* Delete button hidden until hover */
+.delete-form {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+.delete-btn {
+    display: none;
+    background: rgba(255,0,0,0.8);
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.photo-container:hover .delete-btn {
+    display: block;
+}
+
+.delete-btn:hover {
+    background: red;
+}
+</style>
+</head>
+<body>
+
+<div class="detail-hero">
+    <div class="detail-container">
+        <h1>Event Detail</h1>
+        <p><strong>Event Name:</strong> {{ event['event_name'] }}</p>
+        <p><strong>Date:</strong> {{ event['event_date'].strftime('%d %b, %Y') }}</p>
+        <p><strong>Coordinator:</strong> {{ event['coordinator'] or 'N/A' }}</p>
+        <p><strong>Description:</strong> {{ event['description'] }}</p>
+
+        <!-- Photos Section -->
+        <div class="photos-carousel">
+            {% if event['photos'] %}
+                {% for photo in event['photos'] if photo %}
+                <div class="photo-container">
+                    <img src="{{ url_for('static', filename='uploads/' ~ photo.strip()) }}" alt="Event Photo">
+                    <form action="{{ url_for('delete_photo', event_id=event['event_id'], filename=photo.strip()) }}" method="POST" class="delete-form">
+                        <button type="submit" class="delete-btn">✖</button>
+                    </form>
+                </div>
+                {% endfor %}
+            {% else %}
+                <img src="{{ url_for('static', filename='no_image.png') }}" alt="No Image">
+            {% endif %}
+        </div>
+
+        <div>
+            <a href="{{ url_for('events') }}" class="btn-back">Back to Events</a>
+            <a href="{{ url_for('edit_event', event_id=event['event_id']) }}" class="btn-edit">Edit Event</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

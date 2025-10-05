@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Event - CSE Magazine</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    background-image: url('{{ url_for('static', filename='bg.jpg') }}');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.add-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+}
+
+.add-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.add-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #8e44ad;
+    text-shadow: 0 0 10px #b783ff;
+}
+
+.add-container label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #8e44ad;
+}
+
+.add-container input[type="text"],
+.add-container input[type="date"],
+.add-container textarea,
+.add-container input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.05);
+    color: rgb(0, 0, 0);
+    outline: none;
+}
+
+.add-container textarea {
+    resize: vertical;
+}
+
+.add-event-button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background-color: #8e44ad;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.add-event-button:hover {
+    background-color: #b783ff;
+    box-shadow: 0 0 15px #b783ff;
+}
+</style>
+</head>
+<body>
+
+<div class="add-hero">
+    <div class="add-container">
+        <h1>Edit Event</h1>
+
+        <form action="{{ url_for('edit_event', event_id=event['event_id']) }}" method="POST" enctype="multipart/form-data">
+            <label for="event_name">Event Name</label>
+            <input type="text" name="event_name" id="event_name" value="{{ event['event_name'] }}" required>
+
+            <label for="event_date">Event Date</label>
+            <input type="date" name="event_date" id="event_date" value="{{ event['event_date']|string }}" required>
+
+            <label for="description">Description</label>
+            <textarea name="description" id="description" rows="5" required>{{ event['description'] }}</textarea>
+
+            <label for="coordinator">Coordinator</label>
+            <input type="text" name="coordinator" id="coordinator" value="{{ event['coordinator'] or '' }}">
+
+            <label for="photos">Upload New Photos</label>
+            <input type="file" name="photos" id="photos" multiple accept="image/*">
+
+            <button type="submit" class="add-event-button">Update Event</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

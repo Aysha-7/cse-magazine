@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE Magazine 2024-25</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Hero background */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-image: url('{{ url_for('static', filename='bg.jpg') }}');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Glassmorphic left overlay */
+.glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    z-index: 1;
+}
+
+/* Text container — inside glass */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    padding-left: 80px;
+    text-align: left;
+}
+
+/* Smaller, centered side image */
+.hero-side-image {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35%;
+    height: auto;
+    max-height: 70%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.hero-side-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <!-- Glass overlay on left -->
+    <div class="glass-overlay"></div>
+
+    <!-- Text on left (over glass) -->
+    <div class="hero-content">
+        <h1>CSE Magazine 2024-25</h1>
+        <p class="tagline">Celebrating all events, achievements, and memories of 2024-25</p>
+        <a href="{{ url_for('events') }}" class="hero-button">Show Events</a>
+    </div>
+
+    <!-- Smaller image on right -->
+    <div class="hero-side-image">
+        <img src="{{ url_for('static', filename='side_image.jpg') }}" alt="CSE Event">
+    </div>
+</div>
+
+</body>
+</html>
