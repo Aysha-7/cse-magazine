@@ -1,6 +1,5 @@
 CSE Magazine - Fixed project (uploads + dynamic images)
 
-What I changed:
 - Replaced app.py with a robust version that handles multiple uploaded images, saves them into static/uploads,
   stores the filenames (comma-separated) into the `photos` column in the `events` table, and serves them via url_for('static', filename='uploads/<filename>').
 - Added an optional 'Coordinator' input to add_event.html so coordinator can be saved/displayed.
@@ -18,7 +17,7 @@ CREATE TABLE IF NOT EXISTS events (
   photos TEXT
 );
 
-If you already have a table and it's missing the photos column, run:
+run:
 ALTER TABLE events ADD COLUMN photos TEXT;
 
 How to run locally:
